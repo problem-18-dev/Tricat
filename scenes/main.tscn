@@ -1,0 +1,100 @@
+[gd_scene load_steps=11 format=3 uid="uid://540gj75dr3lf"]
+
+[ext_resource type="PackedScene" uid="uid://djk5ck3i41uv2" path="res://scenes/cat/cat.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://crjaq57s46e1m" path="res://scenes/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://dad6qwn20xjo5" path="res://scenes/obstacle_set/obstacle_set.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://bef2op7nhll28" path="res://scenes/ui/hud.tscn" id="3_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://c1b5igrfnwouy" path="res://assets/images/background.png" id="4_tefeu"]
+[ext_resource type="AudioStream" uid="uid://cp6yqrv3ww4bp" path="res://assets/sounds/score.ogg" id="5_tbgi4"]
+
+[sub_resource type="Curve2D" id="Curve2D_sugp2"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1024, 448, 0, 0, 0, 0, 1024, 832)
+}
+point_count = 2
+
+[sub_resource type="Animation" id="Animation_tbgi4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cat:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(100, 640)]
+}
+
+[sub_resource type="Animation" id="Animation_jyhfs"]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cat:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(100, 640), Vector2(100, 660), Vector2(100, 640)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tefeu"]
+_data = {
+&"RESET": SubResource("Animation_tbgi4"),
+&"idle": SubResource("Animation_jyhfs")
+}
+
+[node name="Main" type="Node"]
+script = ExtResource("1_sugp2")
+obstacle_scene = ExtResource("2_0wfyh")
+obstacle_timer_minimum = 1.5
+obstacle_timer_maximum = 2.0
+
+[node name="HUD" parent="." instance=ExtResource("3_jyhfs")]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_tefeu")
+
+[node name="ObstaclePath" type="Path2D" parent="."]
+position = Vector2(-64, 0)
+curve = SubResource("Curve2D_sugp2")
+
+[node name="ObstacleSpawnLocation" type="PathFollow2D" parent="ObstaclePath"]
+position = Vector2(1024, 575.99603)
+rotation = 1.5707964
+progress = 128.0
+
+[node name="ObstacleTimer" type="Timer" parent="."]
+wait_time = 1.75
+
+[node name="Cat" parent="." instance=ExtResource("1_o5qli")]
+position = Vector2(100, 640)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_tefeu")
+}
+autoplay = "idle"
+
+[node name="SpawnPosition" type="Marker2D" parent="."]
+position = Vector2(100, 640)
+
+[node name="ScoreAudioPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_tbgi4")
+
+[connection signal="game_started" from="HUD" to="." method="_on_hud_game_started"]
+[connection signal="timeout" from="ObstacleTimer" to="." method="_on_obstacle_timer_timeout"]
+[connection signal="player_collided" from="Cat" to="." method="_on_cat_player_collided"]
+[connection signal="score_added" from="Cat" to="." method="_on_cat_score_added"]

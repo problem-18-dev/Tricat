@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://d2yrfjghty2w1"]
+
+[ext_resource type="Texture2D" uid="uid://b7otinirh3m0t" path="res://assets/images/splash.png" id="1_5vyjk"]
+[ext_resource type="Script" uid="uid://irbn57l46x6r" path="res://scenes/screens/splash_screen.gd" id="1_8hwfj"]
+
+[node name="SplashScreen" type="CanvasLayer"]
+script = ExtResource("1_8hwfj")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_5vyjk")
+
+[node name="SplashTimer" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="SplashTimer" to="." method="_on_splash_timer_timeout"]
