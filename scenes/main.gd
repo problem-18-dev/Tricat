@@ -4,6 +4,7 @@ var _score := 0
 
 @export_category("Exports")
 @export var obstacle_scene: PackedScene
+@export var cat_scene: PackedScene
 
 @export_category("Obstacle timer")
 @export var obstacle_timer_minimum := 1.75
@@ -25,6 +26,7 @@ func _on_obstacle_timer_timeout() -> void:
 
 func _on_cat_player_collided() -> void:
 	$ObstacleTimer.stop()
+	_score = 0
 	get_tree().call_group("obstacle_sets", "set_physics_process", false)
 	$HUD.end_game()
 

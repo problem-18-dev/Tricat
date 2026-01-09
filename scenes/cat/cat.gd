@@ -9,8 +9,8 @@ var _can_move := false
 @export var jump_force := 550
 
 func _process(_delta: float) -> void:
-	if position.y > 1500:
-		call_deferred("set_physics_process", false)
+	if position.y > 1500 and _can_move:
+		die()
 	
 func _physics_process(_delta: float) -> void:
 	velocity.y += _gravity
