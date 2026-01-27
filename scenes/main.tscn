@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://540gj75dr3lf"]
+[gd_scene format=3 uid="uid://540gj75dr3lf"]
 
 [ext_resource type="PackedScene" uid="uid://djk5ck3i41uv2" path="res://scenes/cat/cat.tscn" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://crjaq57s46e1m" path="res://scenes/main.gd" id="1_sugp2"]
@@ -51,16 +51,16 @@ _data = {
 &"idle": SubResource("Animation_jyhfs")
 }
 
-[node name="Main" type="Node"]
+[node name="Main" type="Node" unique_id=771455450]
 script = ExtResource("1_sugp2")
 obstacle_scene = ExtResource("2_0wfyh")
 cat_scene = ExtResource("1_o5qli")
 obstacle_timer_minimum = 1.5
 obstacle_timer_maximum = 2.0
 
-[node name="HUD" parent="." instance=ExtResource("3_jyhfs")]
+[node name="HUD" parent="." unique_id=465426084 instance=ExtResource("3_jyhfs")]
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=70130701]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -68,31 +68,29 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_tefeu")
 
-[node name="ObstaclePath" type="Path2D" parent="."]
+[node name="ObstaclePath" type="Path2D" parent="." unique_id=1366331372]
 position = Vector2(-64, 0)
 curve = SubResource("Curve2D_sugp2")
 
-[node name="ObstacleSpawnLocation" type="PathFollow2D" parent="ObstaclePath"]
+[node name="ObstacleSpawnLocation" type="PathFollow2D" parent="ObstaclePath" unique_id=283099610]
 position = Vector2(1024, 575.99603)
 rotation = 1.5707964
 progress = 128.0
 
-[node name="ObstacleTimer" type="Timer" parent="."]
+[node name="ObstacleTimer" type="Timer" parent="." unique_id=434773095]
 wait_time = 1.75
 
-[node name="Cat" parent="." instance=ExtResource("1_o5qli")]
+[node name="Cat" parent="." unique_id=1272185320 instance=ExtResource("1_o5qli")]
 position = Vector2(100, 640)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_tefeu")
-}
-autoplay = "idle"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1499504924]
+libraries/ = SubResource("AnimationLibrary_tefeu")
+autoplay = &"idle"
 
-[node name="SpawnPosition" type="Marker2D" parent="."]
+[node name="SpawnPosition" type="Marker2D" parent="." unique_id=320808843]
 position = Vector2(100, 640)
 
-[node name="ScoreAudioPlayer" type="AudioStreamPlayer" parent="."]
+[node name="ScoreAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1551002071]
 stream = ExtResource("5_tbgi4")
 
 [connection signal="game_started" from="HUD" to="." method="_on_hud_game_started"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://b062gnpkybswk"]
+[gd_scene format=3 uid="uid://b062gnpkybswk"]
 
 [ext_resource type="Texture2D" uid="uid://bv30vmkum1bjl" path="res://assets/images/broom.png" id="1_7ukg5"]
 [ext_resource type="Script" uid="uid://s562v83fh0kh" path="res://scenes/broom/broom.gd" id="1_xtffk"]
@@ -9,19 +9,19 @@ size = Vector2(20, 528)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o7a3y"]
 size = Vector2(120, 139.5)
 
-[node name="Broom" type="Area2D" groups=["brooms"]]
+[node name="Broom" type="Area2D" unique_id=1560065213 groups=["brooms"]]
 collision_layer = 2
 script = ExtResource("1_xtffk")
 
-[node name="Broom" type="Sprite2D" parent="."]
+[node name="Broom" type="Sprite2D" parent="." unique_id=1400461700]
 scale = Vector2(3, 3.5)
 texture = ExtResource("1_7ukg5")
 
-[node name="StickCollisionShape" type="CollisionShape2D" parent="."]
+[node name="StickCollisionShape" type="CollisionShape2D" parent="." unique_id=1091839292]
 position = Vector2(0, -69)
 shape = SubResource("RectangleShape2D_pn3sd")
 
-[node name="BroomCollisionShape" type="CollisionShape2D" parent="."]
+[node name="BroomCollisionShape" type="CollisionShape2D" parent="." unique_id=977640630]
 position = Vector2(-1, 269.75)
 shape = SubResource("RectangleShape2D_o7a3y")
 

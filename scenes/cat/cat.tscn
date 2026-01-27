@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://djk5ck3i41uv2"]
+[gd_scene format=3 uid="uid://djk5ck3i41uv2"]
 
 [ext_resource type="Texture2D" uid="uid://dcm2of17ll42w" path="res://assets/images/anubis.png" id="1_myi5k"]
 [ext_resource type="Script" uid="uid://dumhoe3jiechj" path="res://scenes/cat/cat.gd" id="1_se5fe"]
@@ -8,19 +8,19 @@
 radius = 26.0
 height = 76.0
 
-[node name="Cat" type="CharacterBody2D"]
+[node name="Cat" type="CharacterBody2D" unique_id=897641959]
 collision_mask = 0
 script = ExtResource("1_se5fe")
 metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=696462877]
 position = Vector2(0, -11)
 scale = Vector2(1.25, 2)
 texture = ExtResource("1_myi5k")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1673435037]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_fblw1")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1107433994]
 stream = ExtResource("3_hyd08")

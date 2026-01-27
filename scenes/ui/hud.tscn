@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://bef2op7nhll28"]
+[gd_scene format=3 uid="uid://bef2op7nhll28"]
 
 [ext_resource type="Theme" uid="uid://brce331vsc4e6" path="res://default.tres" id="1_0mwgc"]
 [ext_resource type="Script" uid="uid://chcvpixwxwvfh" path="res://scenes/ui/hud.gd" id="1_bo48s"]
@@ -41,10 +41,10 @@ _data = {
 &"title": SubResource("Animation_bo48s")
 }
 
-[node name="HUD" type="CanvasLayer"]
+[node name="HUD" type="CanvasLayer" unique_id=2129873949]
 script = ExtResource("1_bo48s")
 
-[node name="Title" type="Label" parent="."]
+[node name="Title" type="Label" parent="." unique_id=1348485206]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -60,7 +60,7 @@ text = "Tricat"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ButtonContainer" type="VBoxContainer" parent="."]
+[node name="ButtonContainer" type="VBoxContainer" parent="." unique_id=599402499]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -75,7 +75,7 @@ grow_vertical = 0
 size_flags_horizontal = 4
 alignment = 1
 
-[node name="StartButton" type="Button" parent="ButtonContainer"]
+[node name="StartButton" type="Button" parent="ButtonContainer" unique_id=766936318]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -83,7 +83,7 @@ size_flags_vertical = 6
 theme = ExtResource("1_0mwgc")
 text = "Start Game"
 
-[node name="ExitButton" type="Button" parent="ButtonContainer"]
+[node name="ExitButton" type="Button" parent="ButtonContainer" unique_id=1560065302]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -91,13 +91,11 @@ size_flags_vertical = 4
 theme = ExtResource("1_0mwgc")
 text = "Exit Game"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_136eg")
-}
-autoplay = "title"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1288193133]
+libraries/ = SubResource("AnimationLibrary_136eg")
+autoplay = &"title"
 
-[node name="Instructions" type="Label" parent="."]
+[node name="Instructions" type="Label" parent="." unique_id=644788698]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -112,7 +110,7 @@ grow_vertical = 0
 theme = ExtResource("1_0mwgc")
 text = "Space to jump"
 
-[node name="Score" type="Label" parent="."]
+[node name="Score" type="Label" parent="." unique_id=332920082]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -126,7 +124,7 @@ theme_override_font_sizes/font_size = 96
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Message" type="Label" parent="."]
+[node name="Message" type="Label" parent="." unique_id=1183496740]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://dad6qwn20xjo5"]
+[gd_scene format=3 uid="uid://dad6qwn20xjo5"]
 
 [ext_resource type="Script" uid="uid://7kbtqgmtn7ef" path="res://scenes/obstacle_set/obstacle_set.gd" id="1_po6rl"]
 [ext_resource type="PackedScene" uid="uid://b062gnpkybswk" path="res://scenes/broom/broom.tscn" id="1_sqnri"]
@@ -6,21 +6,21 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g33ow"]
 size = Vector2(32, 0)
 
-[node name="ObstacleSet" type="Node2D" groups=["obstacle_sets"]]
+[node name="ObstacleSet" type="Node2D" unique_id=147413244 groups=["obstacle_sets"]]
 script = ExtResource("1_po6rl")
 speed = 225.0
 metadata/_edit_group_ = true
 
-[node name="UpperBroom" parent="." instance=ExtResource("1_sqnri")]
+[node name="UpperBroom" parent="." unique_id=2038546285 instance=ExtResource("1_sqnri")]
 position = Vector2(0, -343)
 
-[node name="LowerBroom" parent="." instance=ExtResource("1_sqnri")]
+[node name="LowerBroom" parent="." unique_id=1734022246 instance=ExtResource("1_sqnri")]
 position = Vector2(-2, 343)
 rotation = -3.1415925
 
-[node name="ScoreArea2D" type="Area2D" parent="."]
+[node name="ScoreArea2D" type="Area2D" parent="." unique_id=282960668]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea2D" unique_id=839704651]
 shape = SubResource("RectangleShape2D_g33ow")
 
 [connection signal="body_exited" from="ScoreArea2D" to="." method="_on_score_area_2d_body_exited"]
